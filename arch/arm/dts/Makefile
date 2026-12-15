@@ -1062,6 +1062,7 @@ mt8391-genio-720-evk-ufs-edp-dtbs := mt8391-genio-720-evk.dtb \
 
 dtb-$(CONFIG_ARCH_MEDIATEK) += \
 	mt6768-xiaomi-merlin-nt36672a-ktd3137.dtb \
+	mt6785-xiaomi-begonia.dtb \
 	mt7622-rfb.dtb \
 	mt7623a-unielec-u7623-02-emmc.dtb \
 	mt7622-bananapi-bpi-r64.dtb \

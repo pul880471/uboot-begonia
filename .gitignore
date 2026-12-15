@@ -142,3 +142,17 @@ __pycache__
 
 # Clang's compilation database file
 /compile_commands.json
+*.o
+*.a
+*.bin
+*.img
+*.elf
+*.map
+*.su
+*.cmd
+.config
+.config.old
+include/config/
+include/generated/
+spl/
+tpl/

@@ -9,6 +9,18 @@ config SYS_VENDOR
 choice
 	prompt "MediaTek board select"
 
+config TARGET_MT6785
+	bool "MediaTek MT6785 SoC (Helio G90T)"
+	select ARM64
+	select LINUX_KERNEL_IMAGE_HEADER
+	select LMB_ARCH_MEM_MAP
+	select LMB_LIMIT_DMA_BELOW_RAM_TOP
+	select MISC_INIT_R
+	select OF_SYSTEM_SETUP
+	select SAVE_PREV_BL_FDT_ADDR
+	help
+	  MediaTek MT6785 (Helio G90T) ARM64 SoC (Xiaomi Redmi Note 8 Pro / begonia).
+
 config TARGET_MT6768
 	bool "MediaTek MT6768 SoC"
 	select ARM64
@@ -183,6 +195,7 @@ config MTK_MEM_MAP_DDR_BASE_PHY
 config MTK_MEM_MAP_DDR_SIZE
 	hex "DDR .size in mem_map"
 	default 0x200000000 if TARGET_MT7987 || TARGET_MT7988 || TARGET_MT8188 || TARGET_MT8195
+	default 0x180000000 if TARGET_MT6785
 	default 0x100000000 if TARGET_MT8366
 	default 0xc0000000 if TARGET_MT8365
 	default 0x80000000 if TARGET_MT6768 || TARGET_MT7981 || TARGET_MT7986 || TARGET_MT8183
@@ -298,5 +311,6 @@ config MTK_TZ_MOVABLE
 
 config LNX_KRNL_IMG_TEXT_OFFSET_BASE
 	default 0x80000 if TARGET_MT6768
+	default 0x40000000 if TARGET_MT6785
 
 endif

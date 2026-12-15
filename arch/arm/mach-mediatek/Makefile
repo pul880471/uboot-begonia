@@ -1,12 +1,15 @@
 # SPDX-License-Identifier:	GPL-2.0
 
+ifeq ($(CONFIG_TARGET_MT6785),)
 obj-$(CONFIG_ARM64) += armv8-mem-map.o
+endif
 obj-y	+= cpu.o
 obj-$(CONFIG_MTK_TZ_MOVABLE)	+= tzcfg.o
 obj-$(CONFIG_XPL_BUILD)	+= spl.o
 obj-$(CONFIG_$(PHASE_)MTK_FIRMWARE_AB) += spl_ab.o mtk_ab.o
 
 obj-$(CONFIG_TARGET_MT6768) += mt6768/
+obj-$(CONFIG_TARGET_MT6785) += mt6785/
 obj-$(CONFIG_TARGET_MT7622) += mt7622/
 obj-$(CONFIG_TARGET_MT7623) += mt7623/
 obj-$(CONFIG_TARGET_MT7629) += mt7629/

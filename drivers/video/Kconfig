@@ -58,6 +58,12 @@ config VIDEO_FONT_16X32
 	  Provides character bitmap data in header file.
 	  When selecting multiple fonts, you may want to enable CMD_SELECT_FONT too.
 
+config VIDEO_FONT_24X44
+	bool "24 x 44 font size"
+	help
+	  Font for video console driver, 24 x 44 pixels (2x Sun 12x22)
+	  Provides character bitmap data in header file for HiDPI screens.
+
 config VIDEO_LOGO
 	bool "Show the U-Boot logo on the display"
 	default y if !SPLASH_SCREEN

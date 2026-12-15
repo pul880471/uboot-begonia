@@ -72,7 +72,7 @@ static void bootmenu_print_entry(void *data)
 	 * First 3 lines contain bootmenu header + 1 empty line
 	 */
 	printf(ANSI_CURSOR_POSITION, entry->menu->start_row + 3 + entry->num,
-	       entry->menu->start_col + 6);
+	       entry->menu->start_col + 3);
 
 	if (reverse)
 		puts(ANSI_COLOR_REVERSE);
@@ -430,7 +430,7 @@ static struct bootmenu_data *bootmenu_create(int uefi, int delay)
 
 		/* Add Quit entry if exiting bootmenu is disabled */
 		if (!IS_ENABLED(CONFIG_BOOTMENU_DISABLE_UBOOT_CONSOLE))
-			entry->title = strdup("0. Exit");
+			entry->title = strdup("0. Refresh & Rescan SD");
 		else
 			entry->title = strdup("0. Quit");
 
@@ -489,7 +489,7 @@ static void menu_display_statusline(struct menu *m)
 	printf(ANSI_CURSOR_POSITION, menu->start_row, 1);
 	puts(ANSI_CLEAR_LINE);
 	printf(ANSI_CURSOR_POSITION, menu->start_row + 1, menu->start_col + 2);
-	puts("*** U-Boot Boot Menu ***");
+	puts("=== Begonia U-Boot (MT6785) ===");
 	puts(ANSI_CLEAR_LINE_TO_END);
 	printf(ANSI_CURSOR_POSITION, menu->start_row + 2, 1);
 	puts(ANSI_CLEAR_LINE);
@@ -499,7 +499,7 @@ static void menu_display_statusline(struct menu *m)
 	puts(ANSI_CLEAR_LINE);
 	printf(ANSI_CURSOR_POSITION, menu->start_row + menu->count + 5,
 	       menu->start_col + 2);
-	puts("Press UP/DOWN to move, ENTER to select, ESC to quit");
+	puts("Vol+/Vol-: Move | Power: Select");
 	puts(ANSI_CLEAR_LINE_TO_END);
 	printf(ANSI_CURSOR_POSITION, menu->start_row + menu->count + 6, 1);
 	puts(ANSI_CLEAR_LINE);
